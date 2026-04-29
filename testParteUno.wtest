@@ -1,0 +1,27 @@
+import mensajeros.*
+import vehiculos.*
+import destinos.*
+import paquete.*
+
+describe "Test de Etapa 1" {
+  test "Que roberto (90kg) puede llevar un paquete que está pago en un camión que tiene un acoplado." {
+    paquete.registrarPago()
+    roberto.vehiculo()
+    camion.cantidadAcoplados(1)
+    roberto.cambiarPeso(90)
+    paquete.destino(brooklyn)
+    assert.that(paquete.puedeEntregarse(roberto))
+
+  }
+
+// falta terminar
+  test "Que roberto (90kg) puede no puede  llevar Amatrix un paquete  que está pago en un camión que tiene un acoplado." {
+    paquete.registrarPago()
+    roberto.vehiculo()
+    camion.cantidadAcoplados(1)
+    roberto.cambiarPeso(90)
+    paquete.destino(matrix)
+    assert.notThat(paquete.puedeEntregarse(roberto))
+
+  }
+}
